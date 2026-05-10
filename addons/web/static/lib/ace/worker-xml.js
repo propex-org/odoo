@@ -200,10 +200,13 @@ window.onmessage = function(e) {
         sender._signal(msg.event, msg.data);
     }
     else if (msg.command) {
+        var allowedWindowCommands = {
+            initSender: window.initSender
+        };
         if (main[msg.command])
             main[msg.command].apply(main, msg.args);
-        else if (window[msg.command])
-            window[msg.command].apply(window, msg.args);
+        else if (Object.prototype.hasOwnProperty.call(allowedWindowCommands, msg.command))
+            allowedWindowCommands[msg.command].apply(window, msg.args);
         else
             throw new Error("Unknown command:" + msg.command);
     }
